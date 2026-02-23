@@ -1,7 +1,7 @@
-//https://api.openweathermap.org/geo/1.0/direct?q=seoul&limit=5&appid=15f023c94b4ef02f18a91e40cefae11a
-//https://api.openweathermap.org/data/2.5/weather?lat=37.56&lon=127.00&appid=15f023c94b4ef02f18a91e40cefae11a&units=metric
-//https://api.openweathermap.org/data/2.5/forecast?q=seoul&appid=15f023c94b4ef02f18a91e40cefae11a&units=metric
-//https://api.openweathermap.org/data/2.5/forecast?q=seoul&appid=15f023c94b4ef02f18a91e40cefae11a&units=metric
+//https://api.openweathermap.org/geo/1.0/direct?q=seoul&limit=5&appid=
+//https://api.openweathermap.org/data/2.5/weather?lat=37.56&lon=127.00&appid=&units=metric
+//https://api.openweathermap.org/data/2.5/forecast?q=seoul&appid=&units=metric
+//https://api.openweathermap.org/data/2.5/forecast?q=seoul&appid=&units=metric
 
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 const BASE_URL = import.meta.env.VITE_BASE_URL;
