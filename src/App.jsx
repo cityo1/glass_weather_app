@@ -5,10 +5,21 @@ import useWeather from './hook/useWeather';
 import ErrorMessage from './components/ErrorMessage';
 import WeatherCard from './components/WeatherCard';
 import WeatherForecast from './components/WeatherForecast';
+import TemperatureToggle from './components/TemperatureToggle';
+import WeatherMap from './components/WeatherMap';
 
 function App() {
   // hook data
-  const { loading, error, fetchWeatherByCity, currentWeather } = useWeather();
+  const {
+    loading,
+    error,
+    fetchWeatherByCity,
+    currentWeather,
+    fetchWeatherByLocation,
+    units,
+    toggleUnit,
+    forecast,
+  } = useWeather();
 
   // console.log(currentWeather);
 
@@ -45,7 +56,12 @@ function App() {
             </div>
             {/* search bar */}
             <div className="flex flex-col lg:flex-row items-center justify-center space-y-6 lg:space-y-0 lg:space-x-6 mb-12">
-              <SearchBar onSearch={fetchWeatherByCity} loading={loading} />
+              <SearchBar
+                onSearch={fetchWeatherByCity}
+                loading={loading}
+                onLocationSearch={fetchWeatherByLocation}
+              />
+              <TemperatureToggle units={units} toggleUnit={toggleUnit} />
             </div>
           </div>
           {/* Main Section Contents */}
@@ -71,12 +87,13 @@ function App() {
               <div>
                 <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
                   <div className="xl:col-span-2">
-                    <WeatherCard weather={currentWeather} />
+                    <WeatherCard weather={currentWeather} units={units} />
                   </div>
                   <div className="xl:col-span-1">
-                    <WeatherForecast />
+                    <WeatherForecast forecast={forecast} units={units} />
                   </div>
                 </div>
+                <WeatherMap weather={currentWeather} />
               </div>
             )}
           </div>
